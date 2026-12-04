@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МОСКВА КАК СИСТЕМА — Инженерный путеводитель</title>
+  <meta name="description" content="Интерактивный инженерный путеводитель и маршрут по 12 узлам инфраструктуры Москвы: энергетика, гидротехника, транспорт, связь, вычисления и микроэлектроника." />
+
+  <!-- Типографика: Golos Text + IBM Plex Mono (с системными фоллбэками при офлайн-открытии) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS (при отсутствии сети сайт автоматически переключится на встроенную SVG-схему) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Стили проекта -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       БЛОК 1. ШАПКА И НАВИГАЦИЯ (STICKY)
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="На начало страницы">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.5" />
+            <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.5" />
+            <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.5" />
+            <rect x="9" y="9" width="6" height="6" fill="#C63D2B" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">МОСКВА КАК СИСТЕМА</span>
+          <span class="brand-sub">Инженерный путеводитель // 12 узлов инфраструктуры</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#overview" class="nav-link">Обзор региона</a>
+        <a href="#route" class="nav-link">Интерактивный маршрут</a>
+        <a href="#timeline" class="nav-link">Хронология</a>
+        <a href="#sources" class="nav-link">Источники</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-accent btn-sm" id="btn-defense-mode" aria-haspopup="dialog">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="1.5" y="2.5" width="13" height="9" stroke="currentColor" stroke-width="1.5" />
+            <line x1="5" y1="14" x2="11" y2="14" stroke="currentColor" stroke-width="1.5" />
+            <line x1="8" y1="11.5" x2="8" y2="14" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span>Режим защиты</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =========================================================
+         БЛОК 2. ПЕРВЫЙ ЭКРАН (HERO)
+         ========================================================= -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-title-col">
+            <h1 class="hero-title" id="hero-heading">
+              МОСКВА<br />
+              КАК ИНЖЕНЕРНАЯ<br />
+              <span class="accent-text">СИСТЕМА</span>
+            </h1>
+          </div>
+
+          <div class="hero-side-col">
+            <p class="hero-thesis">
+              Мегаполис как распределённая техническая архитектура: от первых электростанций и гидротехнических каналов к радиально-кольцевому транспорту, высотным радиомачтам, отечественным ЭВМ и центрам микроэлектроники.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#route" class="btn btn-primary" id="hero-start-btn">
+                <span>Перейти к маршруту</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-outline" id="hero-defense-btn">
+                <span>Открыть в режиме защиты</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 сухих ключевых показателя в ячейках модульной сетки -->
+        <div class="kpi-strip" role="list" aria-label="Ключевые показатели маршрута">
+          <div class="kpi-cell" role="listitem">
+            <span class="kpi-code">МЕТРИКА 01</span>
+            <strong class="kpi-value">12 узлов</strong>
+            <span class="kpi-desc">Опорные объекты городской инженерии от ГЭС-1 до «Микрона»</span>
+          </div>
+          <div class="kpi-cell" role="listitem">
+            <span class="kpi-code">МЕТРИКА 02</span>
+            <strong class="kpi-value">6 слоёв</strong>
+            <span class="kpi-desc">Энергетика, гидротехника, транспорт, связь, вычисления, электроника</span>
+          </div>
+          <div class="kpi-cell" role="listitem">
+            <span class="kpi-code">МЕТРИКА 03</span>
+            <strong class="kpi-value">1877–2023</strong>
+            <span class="kpi-desc">146 лет эволюции инфраструктуры в хронологическом срезе</span>
+          </div>
+          <div class="kpi-cell" role="listitem">
+            <span class="kpi-code">МЕТРИКА 04</span>
+            <strong class="kpi-value">ЦАО → ЗелАО</strong>
+            <span class="kpi-desc">Пространственный охват: ~45 км от исторического ядра до Зеленограда</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         БЛОК 3. ОБЗОР МОСКВЫ КАК РЕГИОНА (ТАБЫ + SVG-ИНФОГРАФИКА)
+         ========================================================= -->
+    <section class="section" id="overview" aria-labelledby="overview-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">РАЗДЕЛ 01 // ХАРАКТЕРИСТИКА РЕГИОНА</span>
+            <h2 class="section-title" id="overview-heading">Москва как территориальная и технологическая система</h2>
+          </div>
+        </div>
+
+        <div class="overview-module">
+          <div class="tabs-bar" id="overview-tabs" role="tablist" aria-label="Разделы обзора Москвы">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="overview-panel" data-tab="geo">
+              <span class="tab-num">01</span>
+              <span>География и ресурсы</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="overview-panel" data-tab="economy">
+              <span class="tab-num">02</span>
+              <span>Экономика и технологии</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="overview-panel" data-tab="demographics">
+              <span class="tab-num">03</span>
+              <span>Население и кадры</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="overview-panel" data-tab="culture">
+              <span class="tab-num">04</span>
+              <span>Культура и архитектура</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="overview-panel" data-tab="engineers">
+              <span class="tab-num">05</span>
+              <span>Выдающиеся инженеры</span>
+            </button>
+          </div>
+
+          <!-- Контент вкладки рендерится из window.GUIDE_DATA -->
+          <div class="overview-panel" id="overview-panel" role="tabpanel" aria-live="polite">
+            <div class="panel-loading">Загрузка спецификации региона...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         БЛОК 4. ГЛАВНЫЙ ИНТЕРАКТИВНЫЙ МОДУЛЬ: КАРТА + ИНСПЕКТОР
+         ========================================================= -->
+    <section class="section section-route" id="route" aria-labelledby="route-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">РАЗДЕЛ 02 // ИНТЕРАКТИВНЫЙ МАРШРУТ</span>
+            <h2 class="section-title" id="route-heading">Карта и инспектор 12 инженерных узлов</h2>
+          </div>
+          <p class="section-lead">
+            Последовательный маршрут от генерации энергии и водоснабжения к транспорту, телекоммуникациям, вычислительным центрам и производству кристаллов.
+          </p>
+        </div>
+
+        <!-- Верхняя панель фильтров и переключения режима визуализации -->
+        <div class="route-toolbar">
+          <div class="filter-group" id="layer-filters" role="group" aria-label="Фильтрация узлов по системному слою">
+            <button type="button" class="filter-btn is-active" data-layer="all" aria-pressed="true">
+              <span>Все</span>
+              <span class="filter-count" data-count-for="all">12</span>
+            </button>
+            <button type="button" class="filter-btn" data-layer="energy" aria-pressed="false">
+              <span class="layer-swatch swatch-energy" aria-hidden="true"></span>
+              <span>Энергия и ресурсы</span>
+              <span class="filter-count" data-count-for="energy">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-layer="transport" aria-pressed="false">
+              <span class="layer-swatch swatch-transport" aria-hidden="true"></span>
+              <span>Транспорт</span>
+              <span class="filter-count" data-count-for="transport">1</span>
+            </button>
+            <button type="button" class="filter-btn" data-layer="comms" aria-pressed="false">
+              <span class="layer-swatch swatch-comms" aria-hidden="true"></span>
+              <span>Связь</span>
+              <span class="filter-count" data-count-for="comms">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-layer="computing" aria-pressed="false">
+              <span class="layer-swatch swatch-computing" aria-hidden="true"></span>
+              <span>Вычисления и технологии</span>
+              <span class="filter-count" data-count-for="computing">5</span>
+            </button>
+          </div>
+
+          <div class="view-controls">
+            <span class="status-badge" id="map-status-badge" aria-live="polite">ИНИЦИАЛИЗАЦИЯ...</span>
+            <div class="segmented-switch" id="view-mode-switch" role="group" aria-label="Режим визуализации маршрута">
+              <button type="button" class="switch-btn is-active" data-view="map" aria-pressed="true">КАРТА OSM</button>
+              <button type="button" class="switch-btn" data-view="scheme" aria-pressed="false">СХЕМА СИСТЕМЫ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Быстрая линейка 12 узлов маршрута -->
+        <div class="route-quick-bar" id="route-quick-bar" role="navigation" aria-label="Быстрый выбор узла маршрута">
+          <!-- Генерируется app.js -->
+        </div>
+
+        <!-- Рабочая область 60% визуализация / 40% карточка-инспектор -->
+        <div class="route-workspace" id="route-workspace">
+
+          <!-- ЛЕВАЯ КОЛОНКА (60%): КАРТА LEAFLET ИЛИ SVG-СХЕМА -->
+          <div class="visual-pane" id="visual-pane">
+            <div class="visual-stage">
+              <div id="leaflet-map" class="leaflet-container-box" aria-label="Интерактивная карта маршрута Москвы"></div>
+              <div id="svg-scheme-wrap" class="svg-scheme-wrap" hidden aria-label="Интерактивная векторная схема инфраструктуры Москвы"></div>
+            </div>
+
+            <div class="visual-legend" id="visual-legend">
+              <div class="legend-items">
+                <span class="legend-item">
+                  <span class="legend-marker is-active-sample" aria-hidden="true"></span>
+                  <span>Активный узел</span>
+                </span>
+                <span class="legend-item">
+                  <span class="legend-line" aria-hidden="true"></span>
+                  <span>Вектор маршрута 01→12</span>
+                </span>
+                <span class="legend-item legend-count" id="visual-visible-count">Показано: 12 / 12</span>
+              </div>
+              <button type="button" class="btn-inline" id="btn-reset-view" title="Показать все активные узлы">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 6V2.5H6M10 2.5H13.5V6M13.5 10V13.5H10M6 13.5H2.5V10" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span>Весь маршрут</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ПРАВАЯ КОЛОНКА (40%): ПАНЕЛЬ-ИНСПЕКТОР ВЫБРАННОЙ ТОЧКИ -->
+          <article class="node-inspector" id="node-inspector" aria-live="polite">
+            <header class="inspector-meta-bar">
+              <span class="meta-index" id="insp-index">УЗЕЛ 01 / 12</span>
+              <span class="meta-layer" id="insp-layer">СЛОЙ // ЭНЕРГИЯ И РЕСУРСЫ</span>
+            </header>
+
+            <div class="inspector-head">
+              <h3 class="inspector-title" id="insp-title">—</h3>
+              <div class="inspector-telemetry">
+                <div class="telemetry-item">
+                  <span class="telemetry-label">ГОД ЗАПУСКА</span>
+                  <span class="telemetry-val" id="insp-year">—</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">КООРДИНАТЫ</span>
+                  <span class="telemetry-val" id="insp-coords">—</span>
+                </div>
+                <div class="telemetry-item telemetry-item-wide">
+                  <span class="telemetry-label">АДРЕС</span>
+                  <span class="telemetry-val" id="insp-address">—</span>
+                </div>
+              </div>
+            </div>
+
+            <figure class="inspector-media" id="insp-photo-frame">
+              <div class="media-box">
+                <img
+                  id="insp-photo"
+                  class="inspector-img"
+                  src=""
+                  alt=""
+                  data-fallback="insp-photo-fallback"
+                  onerror="this.hidden=true; var fb=document.getElementById(this.dataset.fallback); if(fb){fb.hidden=false;}"
+                />
+                <div id="insp-photo-fallback" class="photo-fallback" hidden>
+                  <span class="corner-mark cm-tl" aria-hidden="true"></span>
+                  <span class="corner-mark cm-tr" aria-hidden="true"></span>
+                  <span class="corner-mark cm-bl" aria-hidden="true"></span>
+                  <span class="corner-mark cm-br" aria-hidden="true"></span>
+                  <div class="fallback-inner">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                      <rect x="2" y="5" width="24" height="18" stroke="currentColor" stroke-width="1.5" />
+                      <circle cx="14" cy="14" r="4" stroke="currentColor" stroke-width="1.5" />
+                      <line x1="2" y1="5" x2="8" y2="11" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+                      <line x1="26" y1="23" x2="20" y2="17" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2" />
+                    </svg>
+                    <span class="fallback-tag">ЧЕРТЁЖ-ЗАГЛУШКА // ФАЙЛ НЕ ДОБАВЛЕН</span>
+                    <code class="fallback-path" id="insp-fallback-file">images/01-ges1.jpg</code>
+                    <p class="fallback-hint" id="insp-fallback-caption">Рекомендуемый ракурс для фотосъёмки.</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="photo-caption" id="insp-photo-caption"></figcaption>
+            </figure>
+
+            <div class="specs-grid" id="insp-specs" aria-label="Технические параметры узла"></div>
+
+            <div class="inspector-section">
+              <h4 class="inspector-subhead">Инженерное устройство и принцип работы</h4>
+              <div class="inspector-body" id="insp-description"></div>
+            </div>
+
+            <div class="inspector-blocks">
+              <div class="info-block">
+                <h4 class="info-block-title">
+                  <span class="block-code">01</span>
+                  <span>Историко-культурное и мемориальное значение</span>
+                </h4>
+                <p class="info-block-text" id="insp-history"></p>
+              </div>
+
+              <div class="info-block">
+                <h4 class="info-block-title">
+                  <span class="block-code">02</span>
+                  <span>Стратегическая и экономическая роль для Москвы и РФ</span>
+                </h4>
+                <p class="info-block-text" id="insp-strategy"></p>
+              </div>
+
+              <div class="info-block info-block-fact">
+                <h4 class="info-block-title">
+                  <span class="block-code">03</span>
+                  <span>Малоизвестный инженерный факт</span>
+                </h4>
+                <p class="info-block-text" id="insp-fact"></p>
+              </div>
+            </div>
+
+            <footer class="transition-box" id="insp-transition-box">
+              <div class="transition-label" id="insp-transition-label">ЛОГИКА ПЕРЕХОДА К СЛЕДУЮЩЕМУ УЗЛУ →</div>
+              <p class="transition-text" id="insp-transition-text"></p>
+              <div class="transition-controls">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-prev-node">
+                  <span>← Предыдущая</span>
+                </button>
+                <span class="nav-counter" id="insp-nav-counter">01 / 12</span>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-next-node">
+                  <span>Следующая →</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         БЛОК 5. ИНТЕРАКТИВНАЯ ХРОНОЛОГИЧЕСКАЯ ШКАЛА (1877–2023)
+         ========================================================= -->
+    <section class="section section-timeline" id="timeline" aria-labelledby="timeline-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-index">РАЗДЕЛ 03 // ВРЕМЕННАЯ ОСЬ 1877–2023</span>
+            <h2 class="section-title" id="timeline-heading">Хронология развёртывания систем</h2>
+          </div>
+          <div class="timeline-controls" aria-label="Прокрутка шкалы времени">
+            <button type="button" class="btn-icon" id="btn-timeline-left" aria-label="Прокрутить хронологию влево">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+            <button type="button" class="btn-icon" id="btn-timeline-right" aria-label="Прокрутить хронологию вправо">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="timeline-hint">
+          Объекты упорядочены по дате первоначального запуска (от Политехнического музея 1877 г. до Останкинской башни 1967 г. и современных реконструкций 2021–2023 гг.). Клик по карточке открывает узел на карте.
+        </p>
+
+        <div class="timeline-viewport">
+          <div class="timeline-track" id="timeline-track" role="list" aria-label="Хронологическая лента 12 объектов"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         БЛОК 6. ИСТОЧНИКИ И ЧЕК-ЛИСТ МЕДИАФАЙЛОВ
+         ========================================================= -->
+    <section class="section section-sources" id="sources" aria-labelledby="sources-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">РАЗДЕЛ 04 // ВЕРИФИКАЦИЯ И МЕДИА</span>
+            <h2 class="section-title" id="sources-heading">Источники и спецификация медиафайлов</h2>
+          </div>
+          <p class="section-lead">
+            Реестр проверяемых архивных, музейных и отраслевых источников, использованных при составлении инженерных справок.
+          </p>
+        </div>
+
+        <div class="sources-grid" id="sources-list"></div>
+
+        <details class="checklist-details" id="media-checklist-details">
+          <summary class="checklist-summary">
+            <span class="checklist-summary-left">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="checklist-chevron" aria-hidden="true">
+                <path d="M5 3L10 8L5 13" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+              <span>Список фотофайлов для папки <code>images/</code></span>
+            </span>
+            <span class="checklist-badge" id="media-checklist-count">12 файлов</span>
+          </summary>
+          <div class="checklist-body" id="media-checklist-body"></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <strong class="footer-brand">МОСКВА КАК СИСТЕМА</strong>
+        <span class="footer-note">Учебный проект студентов направления ИВТ // Статическая сборка (HTML5 / CSS3 / Vanilla JS)</span>
+      </div>
+      <div class="footer-col footer-keys">
+        <span class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> переключение узлов</span>
+        <span class="kbd-hint"><kbd>Esc</kbd> выход из режима защиты</span>
+        <span class="kbd-hint">Совместимо с <code>file://</code> и офлайн-показом</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       ПОЛНОЭКРАННЫЙ РЕЖИМ ЗАЩИТЫ (ПРЕЗЕНТАЦИЯ НА ПАРЕ)
+       ========================================================= -->
+  <div class="defense-overlay" id="defense-overlay" role="dialog" aria-modal="true" aria-labelledby="defense-title" hidden>
+    <div class="defense-shell">
+      <header class="defense-header">
+        <div class="defense-brand">
+          <span class="defense-badge">РЕЖИМ ЗАЩИТЫ</span>
+          <span class="defense-counter" id="defense-counter">УЗЕЛ 01 / 12</span>
+          <span class="defense-layer" id="defense-layer">ЭНЕРГИЯ И РЕСУРСЫ</span>
+        </div>
+
+        <div class="defense-steps" id="defense-steps" role="navigation" aria-label="Слайды узлов"></div>
+
+        <button type="button" class="btn btn-outline btn-sm" id="btn-defense-close">
+          <span>Закрыть</span>
+          <kbd>Esc</kbd>
+        </button>
+      </header>
+
+      <div class="defense-body">
+        <div class="defense-left">
+          <div class="defense-media-box" id="defense-photo-frame">
+            <img
+              id="defense-photo"
+              class="defense-img"
+              src=""
+              alt=""
+              data-fallback="defense-photo-fallback"
+              onerror="this.hidden=true; var fb=document.getElementById(this.dataset.fallback); if(fb){fb.hidden=false;}"
+            />
+            <div id="defense-photo-fallback" class="photo-fallback" hidden>
+              <span class="corner-mark cm-tl" aria-hidden="true"></span>
+              <span class="corner-mark cm-tr" aria-hidden="true"></span>
+              <span class="corner-mark cm-bl" aria-hidden="true"></span>
+              <span class="corner-mark cm-br" aria-hidden="true"></span>
+              <div class="fallback-inner">
+                <span class="fallback-tag">ФОТОФАЙЛ НЕ ЗАГРУЖЕН</span>
+                <code class="fallback-path" id="defense-fallback-file">images/01-ges1.jpg</code>
+                <p class="fallback-hint" id="defense-fallback-caption"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="defense-minimap-box">
+            <div class="minimap-header">
+              <span>ПОЗИЦИЯ В СИСТЕМЕ ГОРОДА</span>
+              <span id="defense-coords">—</span>
+            </div>
+            <div class="defense-minimap" id="defense-minimap" aria-label="Схема расположения текущего узла"></div>
+          </div>
+        </div>
+
+        <div class="defense-right">
+          <div class="defense-title-block">
+            <div class="defense-meta" id="defense-meta">—</div>
+            <h2 class="defense-title" id="defense-title">—</h2>
+          </div>
+
+          <div class="defense-specs" id="defense-specs"></div>
+
+          <div class="defense-description" id="defense-description"></div>
+
+          <div class="defense-cards">
+            <div class="defense-card">
+              <span class="defense-card-label">ИСТОРИКО-КУЛЬТУРНОЕ ЗНАЧЕНИЕ</span>
+              <p id="defense-history"></p>
+            </div>
+            <div class="defense-card">
+              <span class="defense-card-label">СТРАТЕГИЧЕСКАЯ РОЛЬ (МОСКВА / РФ)</span>
+              <p id="defense-strategy"></p>
+            </div>
+            <div class="defense-card defense-card-accent">
+              <span class="defense-card-label">ИНЖЕНЕРНЫЙ ФАКТ</span>
+              <p id="defense-fact"></p>
+            </div>
+          </div>
+
+          <div class="defense-transition">
+            <span class="transition-label" id="defense-transition-label">ЛОГИКА ПЕРЕХОДА →</span>
+            <p id="defense-transition-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="defense-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-defense-prev">
+          <span>← Предыдущий узел</span>
+        </button>
+        <div class="defense-shortcuts">
+          <span>Клавиатура: <kbd>←</kbd> / <kbd>→</kbd> навигация · <kbd>Esc</kbd> выход</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-defense-next">
+          <span>Следующий узел →</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Скрипты с defer: гарантированный порядок исполнения без блокировки рендера -->
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
